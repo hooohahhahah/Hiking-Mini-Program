@@ -1,0 +1,52 @@
+<view class="page">
+  <view class="hero-card">
+    <text class="hero-title">徒步记录</text>
+    <text class="hero-subtitle">每次开始徒步并结束保存后，记录都会出现在这里。</text>
+  </view>
+
+  <view class="summary-card">
+    <view class="summary-item">
+      <text class="summary-label">累计记录</text>
+      <text class="summary-value">{{trails.length}} 次</text>
+    </view>
+    <view class="summary-item">
+      <text class="summary-label">累计距离</text>
+      <text class="summary-value">{{totalDistance}} km</text>
+    </view>
+  </view>
+
+  <view wx:if="{{trails.length === 0}}" class="empty-card">
+    <text class="empty-title">还没有徒步记录</text>
+    <text class="empty-copy">从记录页点击“开始徒步”，结束后会自动保存到这里。</text>
+  </view>
+
+  <view wx:for="{{trails}}" wx:key="id" class="card">
+    <view class="card-head">
+      <view>
+        <text class="card-title">{{item.name}}</text>
+        <text class="card-subtitle">{{item.date}}</text>
+      </view>
+      <text class="card-badge">已完成</text>
+    </view>
+    <view class="metric-row">
+      <view class="metric-box">
+        <text class="metric-label">距离</text>
+        <text class="metric-value">{{item.distance}} km</text>
+      </view>
+      <view class="metric-box">
+        <text class="metric-label">时长</text>
+        <text class="metric-value">{{item.duration}}</text>
+      </view>
+      <view class="metric-box">
+        <text class="metric-label">爬升</text>
+        <text class="metric-value">{{item.ascent}} m</text>
+      </view>
+      <view class="metric-box">
+        <text class="metric-label">轨迹点</text>
+        <text class="metric-value">{{item.points.length}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="primary-btn" bindtap="openTrackCenter">返回记录页</view>
+</view>

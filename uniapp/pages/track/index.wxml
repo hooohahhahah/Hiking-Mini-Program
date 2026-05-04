@@ -1,0 +1,188 @@
+<view class="track-page">
+  <map
+    class="map"
+    id="map"
+    longitude="{{longitude}}"
+    latitude="{{latitude}}"
+    scale="14"
+    show-location
+    enable-zoom
+    enable-scroll
+    enable-rotate
+    enable-satellite="{{mapLayerStyle === 2}}"
+    layer-style="{{mapLayerStyle}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    bindtap="onMapTap"
+    bindmarkertap="onMarkerTap"
+  ></map>
+
+  <view class="top-float">
+    <view class="status-chip">{{selectedTrackName}}</view>
+    <view class="status-row">
+      <view class="status-chip small">{{coordinateText}}</view>
+      <view class="status-chip small">{{signalText}}</view>
+    </view>
+  </view>
+
+  <view class="action-column left">
+    <view class="float-btn long" bindtap="toggleOfflineMap">离线地图</view>
+    <view class="float-btn long" bindtap="chooseMapLayer">图层</view>
+    <view class="float-btn long marker-toggle" bindtap="toggleWaypointMarkers">{{showWaypointMarkers ? '隐藏标注点' : '显示标注点'}}</view>
+    <view class="sos-float-btn" bindtap="openSOSPage">SOS</view>
+  </view>
+
+  <view class="bottom-panel">
+    <view class="panel-handle"></view>
+    <scroll-view class="bottom-scroll" scroll-y>
+      <view class="waypoint-card" wx:if="{{selectedWaypointCard}}">
+        <view class="waypoint-content">
+          <text class="waypoint-name">{{selectedWaypointCard.name}}</text>
+          <text class="waypoint-line">距起点 {{selectedWaypointCard.distanceFromStartKm}} km · 完成 {{selectedWaypointCard.progressPercent}}%</text>
+          <text class="waypoint-line">距终点 {{selectedWaypointCard.distanceToEndKm}} km · 剩余 {{selectedWaypointCard.remainingPercent}}%</text>
+          <text class="waypoint-line" wx:if="{{selectedWaypointCard.distanceToMeLine}}">{{selectedWaypointCard.distanceToMeLine}}</text>
+        </view>
+      </view>
+      <view class="waypoint-actions" wx:if="{{selectedWaypointCard}}">
+        <view class="ghost-btn" bindtap="showPrevWaypoint">上一个</view>
+        <view class="ghost-btn" bindtap="showNextWaypoint">下一个</view>
+      </view>
+
+      <view class="footer-actions top-actions">
+        <view class="ghost-btn" bindtap="showTrailList">轨迹列表</view>
+        <view class="ghost-btn" bindtap="openSOSPage">紧急联系人</view>
+        <view class="nav-combo-btn left" bindtap="openTrackImportModal">导入轨迹</view>
+        <view class="nav-combo-btn right" bindtap="recordTrail">{{isRecording ? '结束徒步' : '开始徒步'}}</view>
+      </view>
+      <view class="debug-row" wx:if="{{debugMode}}">
+        <view class="debug-btn secondary" bindtap="togglePickLocation">{{debugPickLocation ? '取消选点' : '选点定位'}}</view>
+        <view class="debug-btn secondary" bindtap="jumpToTrackStart">到轨迹起点</view>
+        <view class="debug-btn secondary" bindtap="toggleAutoMove">{{autoMoveEnabled ? '停止巡航' : '自动巡航'}}</view>
+        <view class="debug-btn" bindtap="simulateMoveStep">模拟移动</view>
+      </view>
+      <view class="debug-tip" wx:if="{{debugMode && debugPickLocation}}">选点定位已开启：点击地图任意位置即可模拟定位</view>
+
+      <view class="selected-track-card" wx:if="{{selectedTrackSummary}}">
+        <view class="section-head compact">
+          <text class="section-title">当前轨迹</text>
+          <text class="section-extra">{{importedTracks.length}} 条</text>
+        </view>
+        <view class="selected-track-main">
+          <view>
+            <text class="track-name">{{selectedTrackName}}</text>
+            <text class="track-meta">
+              {{selectedTrackSummary.region}} · {{selectedTrackSummary.difficulty}} · {{selectedTrackSummary.distance}} km
+            </text>
+          </view>
+          <text class="track-tag">{{selectedTrackSummary.offlineDownloaded ? '已下载离线包' : '未下载'}}</text>
+        </view>
+      </view>
+
+      <view class="summary-grid">
+        <view class="summary-item">
+          <text class="summary-label">总里程(km)</text>
+          <text class="summary-value">{{trailData.distance}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">累计爬升(m)</text>
+          <text class="summary-value">{{trailData.altitude}}</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">当前速度</text>
+          <text class="summary-value">{{trailData.speed}} km/h</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">记录耗时</text>
+          <text class="summary-value">{{trailData.duration}}</text>
+        </view>
+      </view>
+
+      <view class="quick-grid">
+        <view class="quick-card">
+          <text class="quick-title">离线地图</text>
+          <text class="quick-value">{{offlinePackageCount}} 条已下载</text>
+        </view>
+        <view class="quick-card">
+          <text class="quick-title">紧急联系人</text>
+          <text class="quick-value">{{emergencyContactCount}} 人</text>
+        </view>
+        <view class="quick-card">
+          <text class="quick-title">最近报警</text>
+          <text class="quick-value">{{latestSOS}}</text>
+        </view>
+      </view>
+
+      <view class="latest-record-card" wx:if="{{latestTrailSummary}}">
+        <view class="section-head compact">
+          <text class="section-title">最近记录</text>
+          <text class="section-extra">{{latestTrailSummary.date}}</text>
+        </view>
+        <view class="record-head">
+          <view>
+            <text class="track-name">{{latestTrailSummary.name}}</text>
+            <text class="track-meta">{{latestTrailSummary.routeName}}</text>
+          </view>
+          <view class="record-pill">已保存</view>
+        </view>
+        <view class="record-metrics">
+          <view class="record-metric">
+            <text class="record-metric-label">距离</text>
+            <text class="record-metric-value">{{latestTrailSummary.distance}} km</text>
+          </view>
+          <view class="record-metric">
+            <text class="record-metric-label">时长</text>
+            <text class="record-metric-value">{{latestTrailSummary.duration}}</text>
+          </view>
+          <view class="record-metric">
+            <text class="record-metric-label">轨迹点</text>
+            <text class="record-metric-value">{{latestTrailSummary.points.length}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="track-list">
+        <view class="section-head">
+          <text class="section-title">已导入轨迹</text>
+          <text class="section-extra">{{importedTracks.length}} 条</text>
+        </view>
+        <block wx:for="{{importedTracks}}" wx:key="id">
+          <view class="track-item {{selectedTrackId === item.id ? 'active' : ''}}" bindtap="selectImportedTrack" data-id="{{item.id}}">
+            <view>
+              <text class="track-name">{{item.name}}</text>
+              <text class="track-meta">{{item.region}} · {{item.difficulty}} · {{item.distance}} km</text>
+            </view>
+            <text class="track-tag">{{item.offlineDownloaded ? '已下载离线包' : '未下载'}}</text>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="track-import-mask" wx:if="{{showTrackImportModal}}" bindtap="closeTrackImportModal">
+    <view class="track-import-modal" catchtap="noop">
+      <view class="track-import-head">
+        <text class="track-import-title">选择已下载轨迹</text>
+        <text class="track-import-close" bindtap="closeTrackImportModal">关闭</text>
+      </view>
+      <scroll-view class="track-import-list" scroll-y>
+        <block wx:for="{{downloadedTrackOptions}}" wx:key="id">
+          <view
+            class="track-import-item {{pendingImportTrackId === item.id ? 'active' : ''}}"
+            bindtap="selectDownloadedTrack"
+            data-id="{{item.id}}"
+          >
+            <view>
+              <text class="track-import-name">{{item.name}}</text>
+              <text class="track-import-meta">{{item.region}} · {{item.distance}} km</text>
+            </view>
+            <text class="track-import-tag">已下载</text>
+          </view>
+        </block>
+      </scroll-view>
+      <view class="track-import-actions">
+        <view class="ghost-btn" bindtap="closeTrackImportModal">取消</view>
+        <view class="nav-combo-btn right" bindtap="confirmTrackImport">导入</view>
+      </view>
+    </view>
+  </view>
+</view>

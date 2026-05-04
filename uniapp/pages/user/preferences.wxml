@@ -1,0 +1,19 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">{{title}}</text>
+    <text class="hero-subtitle">把你的路线、活动和装备偏好收在一起，后续推荐会更贴近你的出行习惯。</text>
+  </view>
+
+  <view class="tip-card">
+    <text class="tip-label">推荐说明</text>
+    <text class="tip-copy">当前先提供偏好概览展示，后续可继续接入智能推荐和个性化筛选。</text>
+  </view>
+
+  <view class="content-card" wx:for="{{groups}}" wx:key="id">
+    <text class="card-title">{{item.title}}</text>
+    <text class="card-subtitle">{{item.desc}}</text>
+    <view class="tag-row">
+      <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+</view>

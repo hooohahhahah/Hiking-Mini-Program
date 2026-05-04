@@ -1,0 +1,21 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">关于我们</text>
+    <text class="hero-subtitle">徒步旅行系统 v{{version}}</text>
+  </view>
+
+  <view class="content-card">
+    <text class="card-title">应用简介</text>
+    <text class="card-copy">当前版本已经覆盖路线浏览、路线详情、轨迹记录、离线地图、装备打包和一键报警等核心能力。</text>
+  </view>
+
+  <view class="content-card">
+    <text class="card-title">适用场景</text>
+    <text class="card-copy">适合日常轻徒步、周末短线和中短距离户外活动，也方便你统一管理路线、记录和装备清单。</text>
+  </view>
+
+  <view class="content-card">
+    <text class="card-title">后续规划</text>
+    <text class="card-copy">后续可继续接入更完整的地图能力、轨迹导入导出、活动报名联动和管理后台数据同步。</text>
+  </view>
+</view>

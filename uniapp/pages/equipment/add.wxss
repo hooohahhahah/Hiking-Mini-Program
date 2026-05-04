@@ -1,0 +1,161 @@
+.add-equipment-container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eef6f2 0%, #f7f8fb 100%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+  padding: 20rpx 8rpx;
+}
+
+.page-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.cancel-btn,
+.save-btn {
+  width: 120rpx;
+  font-size: 28rpx;
+}
+
+.cancel-btn {
+  color: #7b8794;
+}
+
+.save-btn {
+  text-align: right;
+  color: #0f7a5c;
+  font-weight: 700;
+}
+
+.form-section {
+  margin-bottom: 24rpx;
+  padding: 28rpx 24rpx;
+  border-radius: 28rpx;
+  background: #fff;
+  box-shadow: 0 16rpx 40rpx rgba(15, 122, 92, 0.08);
+}
+
+.section-title {
+  display: block;
+  margin-bottom: 24rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.switch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  color: #667085;
+}
+
+.form-input,
+.form-select,
+.date-picker,
+.form-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 84rpx;
+  padding: 22rpx 24rpx;
+  border-radius: 22rpx;
+  background: #f5f7fa;
+  color: #1f2937;
+  font-size: 26rpx;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.form-select,
+.date-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.form-textarea {
+  height: 180rpx;
+}
+
+.select-arrow {
+  color: #98a2b3;
+}
+
+.weight-input {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+}
+
+.weight-number {
+  flex: 1;
+}
+
+.weight-unit {
+  display: flex;
+  gap: 10rpx;
+}
+
+.unit-item {
+  padding: 16rpx 18rpx;
+  border-radius: 18rpx;
+  background: #f5f7fa;
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.unit-item.active {
+  background: #0f7a5c;
+  color: #fff;
+}
+
+.quantity-input {
+  display: flex;
+  align-items: center;
+  width: 240rpx;
+  border-radius: 999rpx;
+  overflow: hidden;
+  background: #f5f7fa;
+}
+
+.quantity-btn {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 0;
+  background: transparent;
+  color: #17352d;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.quantity-value {
+  flex: 1;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #17352d;
+}

@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="card">
+    <text class="title">编辑资料</text>
+    <input class="input" placeholder="昵称" value="{{nickName}}" bindinput="onNameChange" />
+    <input class="input" placeholder="等级" value="{{level}}" bindinput="onLevelChange" />
+    <button class="primary-btn" bindtap="saveProfile">保存资料</button>
+  </view>
+</view>

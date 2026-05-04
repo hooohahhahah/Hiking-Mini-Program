@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="brand">行云赋</text>
+      <text class="title">户外账号中心</text>
+      <text class="subtitle">登录后可同步你的轨迹、装备、SOS与收藏数据</text>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="tabs">
+      <view class="tab {{activeTab === 'login' ? 'active' : ''}}" data-tab="login" bindtap="switchTab">登录</view>
+      <view class="tab {{activeTab === 'register' ? 'active' : ''}}" data-tab="register" bindtap="switchTab">注册</view>
+    </view>
+
+    <view class="field-group">
+      <text class="label">用户名</text>
+      <input class="input" placeholder="请输入用户名" value="{{form.username}}" bindinput="onInputUsername" />
+    </view>
+
+    <view class="field-group">
+      <text class="label">密码</text>
+      <input class="input" password="true" placeholder="请输入密码" value="{{form.password}}" bindinput="onInputPassword" />
+    </view>
+
+    <view class="field-group" wx:if="{{activeTab === 'register'}}">
+      <text class="label">地区</text>
+      <input class="input" placeholder="请输入地区（示例：福建）" value="{{form.region}}" bindinput="onInputRegion" />
+    </view>
+
+    <button class="submit-btn" loading="{{loading}}" bindtap="submit">
+      {{activeTab === 'register' ? '注册并登录' : '登录'}}
+    </button>
+
+    <view class="helper" wx:if="{{requiredLogin}}">首次进入需登录，登录后本机将自动记住账号。</view>
+    <view class="helper" wx:if="{{!requiredLogin && currentUser}}">当前账号：{{currentUser}}</view>
+    <button class="ghost-btn" wx:if="{{!requiredLogin && currentUser}}" bindtap="logoutCurrent">退出当前登录</button>
+  </view>
+
+  <view class="quick-card" wx:if="{{accounts.length > 0}}">
+    <text class="quick-title">快捷选择已有账号</text>
+    <block wx:for="{{accounts}}" wx:key="username">
+      <view class="quick-row" data-username="{{item.username}}" bindtap="chooseAccount">
+        <view class="quick-left">
+          <text class="quick-name">{{item.username}}</text>
+          <text class="quick-meta">{{item.region}}</text>
+        </view>
+        <view class="quick-actions">
+          <text class="quick-tip">填入登录</text>
+          <text class="quick-delete" data-id="{{item.id}}" data-username="{{item.username}}" catchtap="removeAccount">删除</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

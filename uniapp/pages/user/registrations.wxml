@@ -1,0 +1,22 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">{{title}}</text>
+    <text class="hero-subtitle">集中查看已经报名的活动，方便确认出发时间、城市和当前状态。</text>
+  </view>
+
+  <view wx:if="{{items.length===0}}" class="empty-card">
+    <text class="empty-icon">⌂</text>
+    <text class="empty-title">还没有报名活动</text>
+    <text class="empty-copy">报名一次活动后，会自动同步到这里。</text>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="content-card">
+    <view class="card-head">
+      <view>
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-subtitle">{{item.city}} · {{item.date}}</text>
+      </view>
+      <text class="status-chip">{{item.status}}</text>
+    </view>
+  </view>
+</view>

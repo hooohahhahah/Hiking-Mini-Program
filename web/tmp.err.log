@@ -1,0 +1,13 @@
+[31mfailed to load config from E:\毕设\HIKING\web\vite.config.cjs[39m
+[31merror when starting dev server:
+Error: spawn EPERM
+    at ChildProcess.spawn (node:internal/child_process:413:11)
+    at Object.spawn (node:child_process:743:9)
+    at ensureServiceIsRunning (E:\毕设\HIKING\web\node_modules\esbuild\lib\main.js:1975:29)
+    at build (E:\毕设\HIKING\web\node_modules\esbuild\lib\main.js:1873:26)
+    at bundleConfigFile (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66845:24)
+    at loadConfigFromFile (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66815:27)
+    at resolveConfig (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66416:30)
+    at _createServer (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:63015:24)
+    at createServer (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:63012:10)
+    at CAC.<anonymous> (file:///E:/%E6%AF%95%E8%AE%BE/HIKING/web/node_modules/vite/dist/node/cli.js:736:26)[39m

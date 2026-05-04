@@ -1,0 +1,14 @@
+.page {
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.hint {
+  margin: 20rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 14rpx;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

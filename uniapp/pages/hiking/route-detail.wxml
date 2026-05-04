@@ -1,0 +1,149 @@
+<view wx:if="{{route}}" class="page">
+  <view class="hero">
+    <swiper class="hero-swiper" indicator-dots circular autoplay="{{false}}" interval="4200" duration="500" wx:if="{{route.galleryImages && route.galleryImages.length}}">
+      <block wx:for="{{route.galleryImages}}" wx:key="*this">
+        <swiper-item>
+          <image class="hero-image" src="{{item}}" mode="aspectFill"></image>
+        </swiper-item>
+      </block>
+    </swiper>
+    <view class="hero-fallback" style="{{route.coverStyle}}" wx:else></view>
+    <view class="hero-overlay"></view>
+    <view class="hero-photo-entry" bindtap="openPhotoOverview">照片总览</view>
+    <view class="hero-content">
+      <text class="hero-title">{{route.title}}</text>
+      <text class="hero-location">{{route.location}}</text>
+    </view>
+  </view>
+
+  <view class="summary-card">
+    <view class="author-row">
+      <view class="author-avatar">{{route.author.slice(0,1)}}</view>
+      <view class="author-main">
+        <text class="author-name">{{route.author}}</text>
+        <text class="author-meta">发布于{{route.publishDate}}</text>
+      </view>
+      <view class="route-code">路线ID：{{route.routeCode}}</view>
+    </view>
+
+    <view class="tag-row">
+      <text wx:for="{{route.tags}}" wx:key="*this" class="tag-chip">{{item}}</text>
+    </view>
+
+    <view class="stats-grid">
+      <view class="stat-box">
+        <text class="stat-number">{{route.distance}}</text>
+        <text class="stat-unit">km</text>
+        <text class="stat-label">全程</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-number">{{route.ascent}}</text>
+        <text class="stat-unit">m</text>
+        <text class="stat-label">累计爬升</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-number">{{route.maxAltitude}}</text>
+        <text class="stat-unit">m</text>
+        <text class="stat-label">最高海拔</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-number">{{route.duration}}</text>
+        <text class="stat-unit">h</text>
+        <text class="stat-label">参考耗时</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-number">{{route.difficulty}}</text>
+        <text class="stat-label">线路难度</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-number">{{route.rating}}</text>
+        <text class="stat-label">当前评分</text>
+      </view>
+    </view>
+
+    <view class="map-panel">
+      <map
+        class="preview-map"
+        longitude="{{route.previewLongitude}}"
+        latitude="{{route.previewLatitude}}"
+        scale="12"
+        polyline="{{route.previewPolyline}}"
+        markers="{{route.previewMarkers}}"
+        enable-zoom="false"
+        enable-scroll="false"
+        show-location="false"
+      ></map>
+    </view>
+
+    <view class="elevation-panel" wx:if="{{route.elevationProfile && route.elevationProfile.hasAltitude}}">
+      <view class="elevation-head">
+        <text class="elevation-title">海拔变化</text>
+        <text class="elevation-meta">
+          最低 {{route.elevationProfile.minAltitude}}m · 最高 {{route.elevationProfile.maxAltitude}}m · 累积爬升 {{route.elevationProfile.gainAltitude}}m
+        </text>
+      </view>
+      <canvas
+        canvas-id="elevationCanvas"
+        class="elevation-canvas"
+        style="width: {{elevationCanvasWidth}}px; height: {{elevationCanvasHeight}}px;"
+      ></canvas>
+    </view>
+    <view class="elevation-panel" wx:elif="{{route.trackPoints && route.trackPoints.length}}">
+      <view class="elevation-empty">该轨迹未包含海拔数据，建议导入 GPX/KML（含 ele）格式</view>
+    </view>
+
+    <button class="ghost-btn" bindtap="navigateToStart">导航至起点</button>
+  </view>
+
+  <view class="detail-card">
+    <text class="section-title">路线介绍</text>
+    <text class="section-subtitle">路线概况</text>
+    <text class="paragraph">{{route.overview}}</text>
+
+    <text class="section-subtitle">路线情况</text>
+    <view wx:for="{{route.roadbook}}" wx:key="*this" class="paragraph-row">
+      <text class="emoji">⛰</text>
+      <text class="paragraph-text">{{item}}</text>
+    </view>
+
+    <text class="section-subtitle">交通出行</text>
+    <text class="paragraph">{{route.transport}}</text>
+
+    <text class="section-subtitle">请问导？</text>
+    <text class="paragraph">{{route.guideTip}}</text>
+
+    <text class="section-subtitle">装备</text>
+    <text class="paragraph">{{route.equipment}}</text>
+
+    <text class="section-subtitle">食物</text>
+    <text class="paragraph">{{route.food}}</text>
+  </view>
+
+  <view class="detail-card">
+    <text class="section-title">沿途标记</text>
+    <view wx:for="{{route.waypoints}}" wx:key="name" class="waypoint-row">
+      <view class="waypoint-left">
+        <text class="waypoint-distance">{{item.distance}}</text>
+        <text class="waypoint-time">{{item.time}}</text>
+      </view>
+      <view class="waypoint-line">
+        <view class="waypoint-marker">{{item.type}}</view>
+      </view>
+      <text class="waypoint-name">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-actions">
+      <view class="icon-action" bindtap="toggleFavorite">
+        <text class="icon-symbol">{{isFavorite ? '★' : '☆'}}</text>
+        <text class="icon-label">{{isFavorite ? '已收藏' : '收藏'}}</text>
+      </view>
+      <view class="icon-action" bindtap="downloadRoute">
+        <text class="icon-symbol">↓</text>
+        <text class="icon-label">{{isDownloaded ? '已下载' : '下载'}}</text>
+      </view>
+    </view>
+    <button class="nav-btn" bindtap="startNavigation">开始导航</button>
+  </view>
+</view>

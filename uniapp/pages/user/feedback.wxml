@@ -1,0 +1,36 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">意见反馈</text>
+    <text class="hero-subtitle">把你在使用过程中遇到的问题、建议或想补充的功能告诉我们。</text>
+  </view>
+
+  <view class="content-card">
+    <text class="card-title">反馈内容</text>
+    <text class="card-subtitle">例如页面体验、地图问题、轨迹记录或装备功能建议。</text>
+    <textarea
+      class="textarea"
+      placeholder="请输入你的建议或遇到的问题"
+      value="{{content}}"
+      bindinput="onInput"
+    ></textarea>
+    <view class="action-row">
+      <view class="ghost-chip">账号：{{currentUser}}</view>
+      <view class="primary-btn" bindtap="submit">{{sending ? '提交中...' : '提交反馈'}}</view>
+    </view>
+  </view>
+
+  <view class="content-card history-card">
+    <view class="history-head">
+      <text class="card-title">历史消息</text>
+      <text class="history-count">{{messages.length}} 条</text>
+    </view>
+    <view wx:if="{{messages.length === 0}}" class="empty-tip">暂无历史消息，提交后可在这里看到管理员回复。</view>
+    <view wx:for="{{messages}}" wx:key="id" class="msg-row {{item.isUser ? 'mine' : 'admin'}}">
+      <view class="msg-bubble {{item.isUser ? 'mine-bubble' : 'admin-bubble'}}">
+        <text class="msg-role">{{item.isUser ? '我' : '管理员'}}</text>
+        <text class="msg-text">{{item.text}}</text>
+        <text class="msg-time">{{item.timeText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

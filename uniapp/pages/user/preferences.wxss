@@ -1,0 +1,83 @@
+.list-page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eef5f2 0%, #f8f9fb 100%);
+}
+
+.hero-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #17352d 0%, #0f7a5c 100%);
+  color: #fff;
+}
+
+.hero-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.tip-card,
+.content-card {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.tip-label {
+  display: inline-block;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #edf7f3;
+  color: #0f7a5c;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.tip-copy {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #667085;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #667085;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.tag {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #f2f4f7;
+  color: #344054;
+  font-size: 22rpx;
+}

@@ -1,0 +1,3 @@
+[mongo] connected: mongodb://127.0.0.1:27017/hiking
+[equipment:migrate] mongo scanned=3 updated=0 unknown=none
+Server is running on port 3001

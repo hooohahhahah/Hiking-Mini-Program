@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="top-actions">
+    <button class="create-btn" bindtap="goPublish">发起投稿</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:if="{{!loading && !routes.length}}" class="empty">
+    <text class="empty-title">还没有投稿路线</text>
+    <text class="empty-sub">你提交后会先进入后台审核，通过后才会发布到探索页。</text>
+  </view>
+
+  <block wx:for="{{routes}}" wx:key="id">
+    <view class="route-card">
+      <view class="route-head">
+        <text class="route-name">{{item.name}}</text>
+        <text class="status">{{item.reviewStatus}}</text>
+      </view>
+      <text class="route-meta">{{item.city}} {{item.region}} · {{item.difficulty}}</text>
+      <text class="route-meta">里程 {{item.distanceKm}}km · 爬升 {{item.ascentM}}m</text>
+      <text class="route-desc">{{item.description || '暂无简介'}}</text>
+
+      <view class="btn-row">
+        <button size="mini" class="btn ghost" bindtap="goDetail" data-id="{{item.id}}">查看详情</button>
+      </view>
+    </view>
+  </block>
+</view>

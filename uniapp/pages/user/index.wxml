@@ -1,0 +1,87 @@
+<view class="profile-page">
+  <view class="hero-panel">
+    <view class="profile-head">
+      <view class="avatar" bindtap="editProfile">
+        <text class="avatar-text">{{avatarText}}</text>
+      </view>
+      <view class="profile-main">
+        <text class="user-name">{{userInfo.nickName}}</text>
+        <text class="user-region">IP 属地：{{userInfo.region}}</text>
+      </view>
+      <view class="hero-actions">
+        <view class="mini-btn" bindtap="goToPublish">发布</view>
+        <view class="mini-btn ghost" bindtap="goToSettings">设置</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="summary-panel">
+    <view class="summary-grid">
+      <view class="summary-item" bindtap="switchTab" data-tab="我的路线">
+        <text class="summary-number">{{stats.routes}}</text>
+        <text class="summary-label">我的路线</text>
+      </view>
+      <view class="summary-item" bindtap="switchTab" data-tab="我的记录">
+        <text class="summary-number">{{stats.records}}</text>
+        <text class="summary-label">轨迹记录</text>
+      </view>
+      <view class="summary-item" bindtap="switchTab" data-tab="我的下载">
+        <text class="summary-number">{{stats.downloads}}</text>
+        <text class="summary-label">离线下载</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tab-strip">
+    <block wx:for="{{profileTabs}}" wx:key="*this">
+      <view class="tab-chip {{activeTab === item ? 'active' : ''}}" bindtap="switchTab" data-tab="{{item}}">
+        {{item}}
+      </view>
+    </block>
+  </view>
+
+  <view class="focus-card">
+    <view class="focus-head">
+      <text class="focus-title">{{activeTab}}</text>
+      <text class="focus-extra">总里程 {{stats.distance}} km</text>
+    </view>
+    <view class="focus-metrics">
+      <view class="focus-metric">
+        <text class="metric-label">累计爬升</text>
+        <text class="metric-value">{{stats.ascent}} m</text>
+      </view>
+      <view class="focus-metric">
+        <text class="metric-label">最远距离</text>
+        <text class="metric-value">{{stats.maxDistance}} km</text>
+      </view>
+      <view class="focus-metric">
+        <text class="metric-label">最佳配速</text>
+        <text class="metric-value">{{stats.bestPace}}</text>
+      </view>
+      <view class="focus-metric">
+        <text class="metric-label">消耗热量</text>
+        <text class="metric-value">{{stats.calories}} kcal</text>
+      </view>
+    </view>
+    <button class="primary-btn" bindtap="openCurrentTab">查看{{activeTab}}</button>
+  </view>
+
+  <view class="menu-panel">
+    <view class="menu-item" bindtap="goToPublish">
+      <text class="menu-title">发布分享</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToPreferences">
+      <text class="menu-title">偏好设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <text class="menu-title">意见反馈</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <text class="menu-title">关于我们</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+</view>

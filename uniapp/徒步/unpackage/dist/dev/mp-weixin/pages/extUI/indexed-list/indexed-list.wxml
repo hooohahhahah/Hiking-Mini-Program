@@ -1,0 +1,1 @@
+<uni-indexed-list wx:if="{{b}}" bindclick="{{a}}" u-i="4713c5fe-0" bind:__l="__l" u-p="{{b}}"/>

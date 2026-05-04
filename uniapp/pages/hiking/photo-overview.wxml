@@ -1,0 +1,9 @@
+<view class="photo-page">
+  <view class="photo-grid" wx:if="{{images.length}}">
+    <block wx:for="{{images}}" wx:key="*this">
+      <image class="photo-item" src="{{item}}" mode="widthFix" data-url="{{item}}" bindtap="previewImage"></image>
+    </block>
+  </view>
+  <view class="empty" wx:else>当前路线暂无可浏览照片</view>
+</view>
+

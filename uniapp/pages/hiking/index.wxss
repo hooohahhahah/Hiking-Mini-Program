@@ -1,0 +1,240 @@
+.discover-page {
+  min-height: 100vh;
+  padding: 20rpx 20rpx 40rpx;
+  background: linear-gradient(180deg, #f6f8fb 0%, #eef4f1 100%);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 999rpx;
+  background: #fff;
+}
+
+.search-icon {
+  color: #98a2b3;
+  font-size: 28rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #17352d;
+}
+
+.banner-swiper {
+  height: 220rpx;
+  margin-bottom: 20rpx;
+}
+
+.banner-card {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  height: 100%;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(120deg, #c9f0e2 0%, #aee9d9 42%, #f4ecd8 100%);
+  color: #0f5132;
+}
+
+.banner-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 28rpx;
+}
+
+.banner-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 118, 110, 0.08) 100%);
+}
+
+.banner-title {
+  position: relative;
+  display: block;
+  margin-bottom: 12rpx;
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #f8fffc;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.18);
+}
+
+.banner-subtitle {
+  position: relative;
+  display: block;
+  max-width: 360rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: rgba(248, 255, 252, 0.95);
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.banner-mark {
+  position: relative;
+  align-self: center;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #0f5132;
+}
+
+.tab-bar {
+  display: flex;
+  gap: 26rpx;
+  margin-bottom: 18rpx;
+  padding: 0 8rpx;
+}
+
+.tab-item {
+  position: relative;
+  padding-bottom: 10rpx;
+  color: #667085;
+  font-size: 30rpx;
+}
+
+.tab-item.active {
+  color: #17352d;
+  font-weight: 700;
+}
+
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: #0f7a5c;
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18rpx;
+}
+
+.route-card {
+  overflow: hidden;
+  border-radius: 26rpx;
+  background: #fff;
+  box-shadow: 0 16rpx 40rpx rgba(16, 24, 40, 0.08);
+}
+
+.route-cover {
+  position: relative;
+  height: 220rpx;
+  padding: 16rpx;
+}
+
+.route-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.route-badge,
+.mini-map {
+  display: inline-flex;
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.88);
+  color: #17352d;
+  font-size: 20rpx;
+}
+
+.mini-map {
+  position: absolute;
+  right: 16rpx;
+  bottom: 16rpx;
+}
+
+.route-content {
+  padding: 18rpx;
+}
+
+.route-name {
+  display: block;
+  min-height: 74rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #17352d;
+  line-height: 1.35;
+}
+
+.route-location {
+  display: block;
+  margin-top: 8rpx;
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.route-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.difficulty-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72rpx;
+  height: 40rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid transparent;
+  font-size: 20rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8rpx 16rpx rgba(15, 23, 42, 0.08);
+  position: relative;
+  top: -1rpx;
+}
+
+.difficulty-tag.easy {
+  background: linear-gradient(135deg, #e7f8ee 0%, #d8f3e3 100%);
+  border-color: #b7e7cb;
+  color: #0f7a5c;
+}
+
+.difficulty-tag.normal {
+  background: linear-gradient(135deg, #eaf2ff 0%, #dbe9ff 100%);
+  border-color: #c7dafd;
+  color: #2256a8;
+}
+
+.difficulty-tag.hard {
+  background: linear-gradient(135deg, #fff0e3 0%, #ffe7d3 100%);
+  border-color: #ffd2ad;
+  color: #b54708;
+}
+
+.difficulty-tag.hard-plus {
+  background: linear-gradient(135deg, #ffe7e5 0%, #ffd8d4 100%);
+  border-color: #ffb9b1;
+  color: #b42318;
+}
+
+.route-author {
+  display: block;
+  margin-top: 12rpx;
+  color: #344054;
+  font-size: 22rpx;
+}

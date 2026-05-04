@@ -1,0 +1,137 @@
+<view class="equipment-container">
+  <view class="hero-card">
+    <view>
+      <text class="page-title">装备整理与打包</text>
+      <text class="hero-subtitle">管理你的个人装备清单，实时统计打包重量和完成进度。</text>
+    </view>
+    <view class="header-actions">
+      <button class="action-btn" bindtap="packAll">全部打包</button>
+      <button class="action-btn" bindtap="clearPacked">全部清空</button>
+      <button class="action-btn primary" bindtap="addEquipment">添加装备</button>
+    </view>
+  </view>
+
+  <view class="summary-grid">
+    <view class="summary-card strong">
+      <text class="summary-label">已打包重量</text>
+      <text class="summary-value">{{packedWeight}} g</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">基础重</text>
+      <text class="summary-value">{{baseWeight}} g</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">穿戴重量</text>
+      <text class="summary-value">{{wornWeight}} g</text>
+    </view>
+    <view class="summary-card">
+      <text class="summary-label">消耗品</text>
+      <text class="summary-value">{{consumableWeight}} g</text>
+    </view>
+  </view>
+
+  <view class="chart-section">
+    <view class="chart-header">
+      <text class="chart-title">分类重量占比</text>
+      <text class="chart-date">{{currentDate}}</text>
+    </view>
+    <canvas canvas-id="weightChart" class="weight-chart"></canvas>
+    <view class="legend-list">
+      <view wx:for="{{packedCategoryGroups}}" wx:key="category" class="legend-item">
+        <view class="legend-dot" style="background: {{item.color}};"></view>
+        <text class="legend-name">{{item.category}}</text>
+        <text class="legend-weight">{{item.totalWeight}} g</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <input class="search-input" placeholder="搜索装备名/分类/备注" value="{{keyword}}" bindinput="onKeywordInput" />
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-row">
+        <block wx:for="{{filters}}" wx:key="key">
+          <text class="filter-chip {{activeFilter === item.key ? 'active' : ''}}" data-key="{{item.key}}" bindtap="switchFilter">
+            {{item.label}}
+          </text>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{!filteredEquipments.length}}" class="empty-state">
+    <text class="empty-text">当前筛选条件下没有装备</text>
+  </view>
+
+  <view wx:else class="equipment-list">
+    <view wx:for="{{groupedEquipments}}" wx:key="category" class="category-section">
+      <view class="category-header">
+        <view>
+          <text class="category-title">{{item.category}}</text>
+          <text class="category-subtitle">已打包 {{item.totalWeight}} g</text>
+        </view>
+      </view>
+
+      <view class="category-items">
+        <block wx:for="{{item.items}}" wx:for-item="equipment" wx:key="id">
+          <view class="equipment-item">
+            <view class="equipment-main">
+              <view class="equipment-top">
+                <text class="equipment-name">{{equipment.name}}</text>
+                <text class="equipment-total">{{equipment.totalItemWeight}} g</text>
+              </view>
+              <view class="equipment-meta">
+                <text>{{equipment.brand}}</text>
+                <text>{{equipment.loadType}}</text>
+                <text>单重 {{equipment.weight}}g</text>
+                <text>单价 ¥{{equipment.value}}</text>
+                <text>总价 ¥{{equipment.totalItemValue}}</text>
+              </view>
+              <text wx:if="{{equipment.note}}" class="equipment-note">{{equipment.note}}</text>
+            </view>
+            <view class="equipment-actions">
+              <view class="qty-row">
+                <text class="qty-btn" data-id="{{equipment.id}}" data-delta="-1" bindtap="changeQuantity">-</text>
+                <text class="qty-text">{{equipment.quantity}}</text>
+                <text class="qty-btn" data-id="{{equipment.id}}" data-delta="1" bindtap="changeQuantity">+</text>
+              </view>
+              <text class="toggle-chip {{equipment.packed ? 'active' : ''}}" bindtap="togglePacked" data-id="{{equipment.id}}">
+                {{equipment.packed ? '已打包' : '未打包'}}
+              </text>
+              <view class="op-row">
+                <text class="op-btn" bindtap="promptEditValue" data-id="{{equipment.id}}">改单价</text>
+                <text class="op-btn" bindtap="editEquipment" data-id="{{equipment.id}}">编辑</text>
+                <text class="op-btn danger" bindtap="removeEquipment" data-id="{{equipment.id}}">删除</text>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view class="record-card">
+    <view class="record-header">
+      <text class="record-title">打包记录</text>
+      <button class="record-btn" bindtap="createPackRecord">保存</button>
+    </view>
+    <view wx:if="{{!packedRecords.length}}" class="record-empty">还没有历史快照</view>
+    <block wx:for="{{packedRecords}}" wx:key="id">
+      <view class="record-item">
+        <text class="record-time">{{item.dateTime}}</text>
+        <text class="record-meta">打包 {{item.packedWeight}}g / 总重 {{item.totalWeight}}g</text>
+        <text class="record-meta">打包价值 ¥{{item.packedValue || 0}} / 库存总价值 ¥{{item.totalValue || 0}}</text>
+        <text class="record-delete" data-id="{{item.id}}" bindtap="removeRecord">删除</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="total-info">
+    <text class="total-label">当前库存总览</text>
+    <view class="total-stats">
+      <text class="total-count">{{equipments.length}} 种装备</text>
+      <text class="total-weight">库存总重 {{totalWeight}} g</text>
+      <text class="total-value">库存总价值 ¥{{totalValue}}</text>
+      <text class="total-value">打包价值 ¥{{packedValue}}</text>
+    </view>
+  </view>
+</view>

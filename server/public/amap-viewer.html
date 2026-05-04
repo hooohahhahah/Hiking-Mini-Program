@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <title>高德轨迹导航</title>
+    <style>
+      html,
+      body,
+      #map {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .panel {
+        position: fixed;
+        left: 12px;
+        top: 12px;
+        z-index: 999;
+        width: 180px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+        padding: 10px;
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 8px;
+      }
+      .btn {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px;
+        margin-bottom: 8px;
+        color: #fff;
+        background: #0f7a5c;
+        font-size: 12px;
+      }
+      .btn.secondary {
+        background: #1f2937;
+      }
+      .btn.gray {
+        background: #64748b;
+      }
+      .tip {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 999;
+        background: rgba(15, 23, 42, 0.8);
+        color: #fff;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div class="panel">
+      <div class="title" id="routeTitle">高德轨迹</div>
+      <button class="btn" id="btnNormal">标准地图</button>
+      <button class="btn secondary" id="btnSatellite">卫星图</button>
+      <button class="btn gray" id="btnTraffic">实时路况</button>
+      <button class="btn gray" id="btn3d">3D视角</button>
+      <button class="btn gray" id="btnReset">重置视野</button>
+    </div>
+    <div class="tip" id="tip">加载中...</div>
+    <script>
+      ;(() => {
+        const params = new URLSearchParams(window.location.search)
+        const routeId = Number(params.get('routeId') || 0)
+        const routeName = decodeURIComponent(params.get('routeName') || '')
+        const apiBase = (params.get('apiBase') || '').replace(/\/$/, '')
+        const key = params.get('key') || ''
+        const tipEl = document.getElementById('tip')
+        const titleEl = document.getElementById('routeTitle')
+
+        titleEl.textContent = routeName || `路线 ${routeId || ''}` || '高德轨迹'
+
+        function tip(msg) {
+          tipEl.textContent = msg
+        }
+
+        if (!key) {
+          tip('缺少高德 Web Key，请在小程序存储设置 amapWebKey 后重试。')
+          return
+        }
+        if (!routeId) {
+          tip('缺少 routeId 参数')
+          return
+        }
+        if (!apiBase) {
+          tip('缺少 apiBase 参数')
+          return
+        }
+
+        const script = document.createElement('script')
+        script.src = `https://webapi.amap.com/maps?v=2.0&key=${encodeURIComponent(key)}&plugin=AMap.Scale,AMap.ToolBar,AMap.HawkEye,AMap.MapType,AMap.TileLayer,AMap.TileLayer.Traffic`
+        script.async = true
+        script.onload = () => initMap()
+        script.onerror = () => tip('高德脚本加载失败，请检查 key 或域名白名单')
+        document.head.appendChild(script)
+
+        let map = null
+        let polyline = null
+        let startMarker = null
+        let endMarker = null
+        let trafficLayer = null
+        let satLayer = null
+        let roadNetLayer = null
+        let defaultLayer = null
+
+        function normalizeTrackPoints(points) {
+          return (Array.isArray(points) ? points : [])
+            .map((p) => [Number(p.longitude), Number(p.latitude)])
+            .filter((lnglat) => Number.isFinite(lnglat[0]) && Number.isFinite(lnglat[1]))
+        }
+
+        function setLayersNormal() {
+          map.setLayers([defaultLayer])
+          if (trafficLayer) trafficLayer.hide()
+        }
+
+        function setLayersSatellite() {
+          map.setLayers([satLayer, roadNetLayer])
+          if (trafficLayer) trafficLayer.hide()
+        }
+
+        function toggleTraffic() {
+          if (!trafficLayer) return
+          const visible = trafficLayer.getMap()
+          if (visible) {
+            trafficLayer.hide()
+          } else {
+            trafficLayer.setMap(map)
+            trafficLayer.show()
+          }
+        }
+
+        function initMap() {
+          map = new AMap.Map('map', {
+            zoom: 12,
+            center: [116.397428, 39.90923],
+            viewMode: '2D'
+          })
+          map.addControl(new AMap.Scale())
+          map.addControl(new AMap.ToolBar())
+
+          defaultLayer = new AMap.TileLayer()
+          satLayer = new AMap.TileLayer.Satellite()
+          roadNetLayer = new AMap.TileLayer.RoadNet()
+          trafficLayer = new AMap.TileLayer.Traffic({ zIndex: 10 })
+          setLayersNormal()
+
+          fetch(`${apiBase}/api/hiking/routes/${routeId}`)
+            .then((res) => res.json())
+            .then((data) => {
+              const route = data && data.route ? data.route : null
+              if (!route) throw new Error('route not found')
+              const path = normalizeTrackPoints(route.trackPoints)
+              if (!path.length) {
+                tip('该路线暂无轨迹点')
+                return
+              }
+              drawPath(path)
+              tip(`轨迹已加载，共 ${path.length} 个点`)
+            })
+            .catch(() => tip('轨迹加载失败，请检查 apiBase 可访问性'))
+
+          document.getElementById('btnNormal').onclick = setLayersNormal
+          document.getElementById('btnSatellite').onclick = setLayersSatellite
+          document.getElementById('btnTraffic').onclick = toggleTraffic
+          document.getElementById('btn3d').onclick = () => {
+            map.setStatus({ pitchEnable: true, rotateEnable: true })
+            map.setPitch(58)
+            map.setZoom(Math.max(map.getZoom(), 14))
+          }
+          document.getElementById('btnReset').onclick = () => {
+            map.setPitch(0)
+            if (polyline) map.setFitView([polyline, startMarker, endMarker], false, [60, 60, 60, 220])
+          }
+        }
+
+        function drawPath(path) {
+          polyline = new AMap.Polyline({
+            path,
+            strokeColor: '#0f7a5c',
+            strokeWeight: 6,
+            strokeOpacity: 0.96
+          })
+          map.add(polyline)
+
+          startMarker = new AMap.Marker({
+            position: path[0],
+            title: '起点'
+          })
+          endMarker = new AMap.Marker({
+            position: path[path.length - 1],
+            title: '终点'
+          })
+          map.add([startMarker, endMarker])
+          map.setFitView([polyline, startMarker, endMarker], false, [60, 60, 60, 220])
+        }
+      })()
+    </script>
+  </body>
+</html>

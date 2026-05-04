@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="card">
+    <text class="title">紧急联系人</text>
+    <input class="input" data-field="name" placeholder="姓名" value="{{name}}" bindinput="handleInput" />
+    <input class="input" data-field="phone" placeholder="手机号" value="{{phone}}" bindinput="handleInput" />
+    <input class="input" data-field="relation" placeholder="关系" value="{{relation}}" bindinput="handleInput" />
+    <button class="primary-btn" bindtap="saveContact">保存联系人</button>
+  </view>
+</view>

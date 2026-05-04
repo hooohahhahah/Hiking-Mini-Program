@@ -1,0 +1,61 @@
+<view class="discover-page">
+  <view class="search-bar">
+    <text class="search-icon">⌕</text>
+    <input class="search-input" placeholder="想去哪里徒步？" bindinput="onSearchInput"></input>
+  </view>
+
+  <swiper class="banner-swiper" indicator-dots circular autoplay bindchange="onBannerChange">
+    <block wx:for="{{banners}}" wx:key="id">
+      <swiper-item>
+        <view
+          class="banner-card"
+          style="background: {{item.coverColor}};"
+          bindtap="onBannerTap"
+          data-banner-id="{{item.id}}"
+          data-activity-id="{{item.activityId}}"
+          data-route-id="{{item.routeId}}"
+        >
+          <image wx:if="{{item.coverImage}}" class="banner-image" src="{{item.coverImage}}" mode="aspectFill"></image>
+          <view wx:if="{{item.coverImage}}" class="banner-mask"></view>
+          <view>
+            <text class="banner-title">{{item.title}}</text>
+            <text class="banner-subtitle">{{item.subtitle}}</text>
+          </view>
+          <view class="banner-mark">{{item.mark || 'On Her Way'}}</view>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="tab-bar">
+    <block wx:for="{{tabs}}" wx:key="*this">
+      <view class="tab-item {{activeTab === item ? 'active' : ''}}" bindtap="switchTab" data-tab="{{item}}">
+        {{item}}
+      </view>
+    </block>
+  </view>
+
+  <view class="route-grid">
+    <block wx:for="{{routes}}" wx:key="id">
+      <view class="route-card" bindtap="goToRouteDetail" data-id="{{item.id}}">
+        <view class="route-cover" style="background: {{item.coverColor}};">
+          <image wx:if="{{item.coverImage}}" class="route-cover-image" src="{{item.coverImage}}" mode="aspectFill"></image>
+          <view class="route-badge">{{item.badge}}</view>
+          <view class="mini-map">轨迹</view>
+        </view>
+        <view class="route-content">
+          <text class="route-name">{{item.name}}</text>
+          <text class="route-location">{{item.location}}</text>
+          <view class="route-meta">
+            <view class="difficulty-tag {{item.difficulty === '挑战' ? 'hard' : item.difficulty === '困难' ? 'hard-plus' : item.difficulty === '中等' ? 'normal' : 'easy'}}">
+              {{item.difficulty}}
+            </view>
+            <text>{{item.distance}}</text>
+            <text>{{item.ascent}}</text>
+          </view>
+          <text class="route-author">{{item.author}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,159 @@
+.list-page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eef5f2 0%, #f8f9fb 100%);
+}
+
+.hero-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #17352d 0%, #0f7a5c 100%);
+  color: #fff;
+}
+
+.hero-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.content-card {
+  margin-top: 18rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #667085;
+}
+
+.textarea {
+  width: 100%;
+  height: 320rpx;
+  margin-top: 18rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: #f8faf9;
+  box-sizing: border-box;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.ghost-chip {
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: #edf7f3;
+  color: #0f7a5c;
+  font-size: 22rpx;
+}
+
+.primary-btn {
+  min-width: 220rpx;
+  padding: 20rpx 36rpx;
+  border-radius: 999rpx;
+  background: #0f7a5c;
+  color: #fff;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.history-card {
+  margin-bottom: 28rpx;
+}
+
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.history-count {
+  color: #98a2b3;
+  font-size: 22rpx;
+}
+
+.empty-tip {
+  padding: 20rpx;
+  border-radius: 16rpx;
+  background: #f8faf9;
+  color: #98a2b3;
+  font-size: 24rpx;
+}
+
+.msg-row {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.msg-row.mine {
+  justify-content: flex-end;
+}
+
+.msg-row.admin {
+  justify-content: flex-start;
+}
+
+.msg-bubble {
+  max-width: 82%;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.mine-bubble {
+  background: #e8f5f0;
+  color: #0f5132;
+}
+
+.admin-bubble {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.msg-role {
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.msg-text {
+  font-size: 25rpx;
+  line-height: 1.7;
+  word-break: break-all;
+}
+
+.msg-time {
+  font-size: 20rpx;
+  color: #98a2b3;
+  text-align: right;
+}

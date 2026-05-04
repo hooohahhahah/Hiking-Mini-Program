@@ -1,0 +1,294 @@
+.publish-page {
+  min-height: 100vh;
+  padding: 20rpx;
+  background: #f4f6f8;
+}
+
+.tab-strip {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.tab-chip {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  border-radius: 14rpx;
+  background: #e9edf2;
+  color: #556070;
+  font-size: 26rpx;
+}
+
+.tab-chip.active {
+  background: #0f7a5c;
+  color: #fff;
+}
+
+.form-card,
+.list-card {
+  margin-bottom: 16rpx;
+  padding: 18rpx;
+  border-radius: 18rpx;
+  background: #fff;
+}
+
+.source-strip {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 14rpx;
+}
+
+.source-chip {
+  flex: 1;
+  text-align: center;
+  padding: 12rpx 0;
+  border-radius: 999rpx;
+  background: #eef2f6;
+  color: #4b5563;
+  font-size: 24rpx;
+}
+
+.source-chip.active {
+  background: #dff4ec;
+  color: #0f7a5c;
+  font-weight: 600;
+}
+
+.trail-card {
+  margin-bottom: 14rpx;
+  padding: 12rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.trail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10rpx;
+}
+
+.trail-title {
+  color: #0f172a;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.trail-count {
+  color: #64748b;
+  font-size: 22rpx;
+}
+
+.trail-row {
+  padding: 10rpx 12rpx;
+  border-radius: 10rpx;
+  background: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+.trail-row.selected {
+  background: #e7f5ef;
+  border: 1rpx solid #a3d7c5;
+}
+
+.trail-name {
+  display: block;
+  color: #111827;
+  font-size: 26rpx;
+}
+
+.trail-meta {
+  display: block;
+  margin-top: 4rpx;
+  color: #6b7280;
+  font-size: 22rpx;
+}
+
+.trail-empty {
+  color: #94a3b8;
+  font-size: 24rpx;
+}
+
+.row {
+  margin-bottom: 12rpx;
+}
+
+.row:last-of-type {
+  margin-bottom: 6rpx;
+}
+
+.row.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #667085;
+  font-size: 24rpx;
+}
+
+input,
+textarea {
+  min-height: 66rpx;
+  border-radius: 12rpx;
+  background: #f5f7fa;
+  padding: 0 14rpx;
+  font-size: 26rpx;
+  color: #111827;
+}
+
+textarea {
+  min-height: 120rpx;
+  padding-top: 10rpx;
+}
+
+.submit-btn {
+  margin-top: 10rpx;
+  width: 100%;
+  height: 74rpx;
+  line-height: 74rpx;
+  padding: 0;
+  border: none;
+  border-radius: 999rpx;
+  background: #0f7a5c;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.image-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12rpx;
+  min-height: 74rpx;
+  padding: 10rpx 12rpx;
+  border-radius: 12rpx;
+  background: #f5f7fa;
+  border: 1rpx solid #e6ecf2;
+  box-sizing: border-box;
+}
+
+.mini-btn {
+  margin: 0 0 0 auto;
+  padding: 0 30rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  border-radius: 999rpx;
+  border: none;
+  background: #72d8b8;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.mini-btn::after {
+  border: none;
+}
+
+.upload-btn {
+  transform: translateX(-5px);
+}
+
+.image-count {
+  margin-right: 6rpx;
+  color: #6b7280;
+  font-size: 22rpx;
+}
+
+.track-toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 74rpx;
+  padding: 10rpx 12rpx;
+  border-radius: 12rpx;
+  background: #f5f7fa;
+  border: 1rpx solid #e6ecf2;
+  gap: 12rpx;
+}
+
+.track-file-name {
+  flex: 1;
+  min-width: 0;
+  color: #6b7280;
+  font-size: 22rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.image-item {
+  position: relative;
+}
+
+.upload-image {
+  width: 100%;
+  height: 180rpx;
+  border-radius: 12rpx;
+  background: #e2e8f0;
+}
+
+.remove-image {
+  position: absolute;
+  top: 8rpx;
+  right: 8rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.68);
+  color: #fff;
+  text-align: center;
+  line-height: 34rpx;
+  font-size: 24rpx;
+}
+
+.title {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #0f172a;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.item {
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #eef2f6;
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.item-title {
+  display: block;
+  color: #111827;
+  font-size: 28rpx;
+}
+
+.item-meta {
+  display: block;
+  margin-top: 6rpx;
+  color: #667085;
+  font-size: 24rpx;
+}
+
+.empty {
+  color: #98a2b3;
+  font-size: 24rpx;
+}

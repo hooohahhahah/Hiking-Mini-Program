@@ -1,0 +1,26 @@
+.photo-page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 20rpx;
+  box-sizing: border-box;
+}
+
+.photo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.photo-item {
+  width: 100%;
+  border-radius: 18rpx;
+  background: #e5e7eb;
+}
+
+.empty {
+  margin-top: 120rpx;
+  text-align: center;
+  color: #98a2b3;
+  font-size: 28rpx;
+}
+

@@ -1,0 +1,132 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eef5f2 0%, #f8f9fb 100%);
+}
+
+.hero-card {
+  margin-bottom: 18rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #17352d 0%, #0f7a5c 100%);
+  color: #fff;
+}
+
+.hero-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.summary-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.summary-item,
+.card,
+.empty-card {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.summary-label,
+.metric-label,
+.card-subtitle,
+.empty-copy {
+  color: #667085;
+  font-size: 22rpx;
+}
+
+.summary-value,
+.metric-value {
+  display: block;
+  margin-top: 10rpx;
+  color: #17352d;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.empty-card {
+  text-align: center;
+  margin-bottom: 18rpx;
+}
+
+.empty-title {
+  display: block;
+  color: #17352d;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.empty-copy {
+  display: block;
+  margin-top: 12rpx;
+  line-height: 1.8;
+}
+
+.card {
+  margin-bottom: 16rpx;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.card-title {
+  display: block;
+  color: #17352d;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+}
+
+.card-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #edf7f3;
+  color: #0f7a5c;
+  font-size: 22rpx;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.metric-box {
+  padding: 18rpx;
+  border-radius: 18rpx;
+  background: #f8faf9;
+}
+
+.primary-btn {
+  margin-top: 24rpx;
+  padding: 22rpx 28rpx;
+  border-radius: 999rpx;
+  background: #0f7a5c;
+  color: #fff;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 600;
+}

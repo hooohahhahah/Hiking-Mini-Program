@@ -1,0 +1,92 @@
+.list-page {
+  min-height: 100vh;
+  padding: 24rpx;
+  background: linear-gradient(180deg, #eef5f2 0%, #f8f9fb 100%);
+}
+
+.hero-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  border-radius: 28rpx;
+  background: linear-gradient(135deg, #17352d 0%, #0f7a5c 100%);
+  color: #fff;
+}
+
+.hero-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.empty-card,
+.content-card {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #fff;
+}
+
+.empty-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 80rpx 24rpx;
+}
+
+.empty-icon {
+  font-size: 72rpx;
+  color: #98a2b3;
+}
+
+.empty-title {
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.empty-copy {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #667085;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #17352d;
+}
+
+.card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #667085;
+}
+
+.status-chip {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #edf7f3;
+  color: #0f7a5c;
+  font-size: 22rpx;
+}

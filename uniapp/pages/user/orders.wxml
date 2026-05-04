@@ -1,0 +1,24 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">{{title}}</text>
+    <text class="hero-subtitle">这里集中管理离线地图和已下载的路线资源，出发前可以统一检查。</text>
+  </view>
+
+  <view wx:if="{{items.length===0}}" class="empty-card">
+    <text class="empty-icon">↓</text>
+    <text class="empty-title">还没有离线下载内容</text>
+    <text class="empty-copy">去记录页下载离线地图后，会自动汇总到这里。</text>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="content-card">
+    <view class="card-head">
+      <view>
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-subtitle">下载时间：{{item.downloadedAt}}</text>
+      </view>
+      <text class="card-action">已缓存</text>
+    </view>
+  </view>
+
+  <button class="primary-btn" bindtap="openTrackCenter">去记录页管理离线地图</button>
+</view>

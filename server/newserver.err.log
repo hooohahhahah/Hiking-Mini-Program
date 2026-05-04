@@ -1,0 +1,2 @@
+[redis] runtime error: connect ECONNREFUSED 127.0.0.1:6379
+[redis] unavailable, continue without cache: connect ECONNREFUSED 127.0.0.1:6379

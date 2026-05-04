@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="hero-card">
+    <text class="hero-title">紧急联系人与一键报警</text>
+    <text class="hero-subtitle">在这里统一维护联系人、查看当前位置，并在紧急情况下直接发起报警。</text>
+  </view>
+
+  <view class="location-card">
+    <view class="location-row">
+      <text class="location-label">当前位置</text>
+      <text class="location-value">{{currentLocation}}</text>
+    </view>
+    <view class="location-row">
+      <text class="location-label">当前路线</text>
+      <text class="location-value">{{currentTrackName}}</text>
+    </view>
+    <view class="location-row">
+      <text class="location-label">最近标距柱</text>
+      <text class="location-value">{{nearestMilepost}}</text>
+    </view>
+  </view>
+
+  <view class="contacts-card">
+    <view class="section-head">
+      <view>
+        <text class="section-title">紧急联系人</text>
+        <text class="section-copy">建议至少保留 2 位，便于一键报警时同步通知。</text>
+      </view>
+      <view class="mini-btn" bindtap="addContact">新增联系人</view>
+    </view>
+
+    <view wx:if="{{emergencyContacts.length === 0}}" class="empty-card">
+      <text class="empty-title">还没有紧急联系人</text>
+      <text class="empty-copy">先补充家人或同行联系人后，再使用一键报警功能。</text>
+    </view>
+
+    <block wx:for="{{emergencyContacts}}" wx:key="id">
+      <view class="contact-item">
+        <view class="contact-main">
+          <text class="contact-name">{{item.name}}</text>
+          <text class="contact-meta">{{item.phone}} · {{item.relation || '未填写关系'}}</text>
+        </view>
+        <view class="contact-actions">
+          <view class="text-btn call" bindtap="callContact" data-phone="{{item.phone}}">拨打</view>
+          <view class="text-btn" bindtap="editContact" data-id="{{item.id}}">编辑</view>
+          <view class="text-btn danger" bindtap="deleteContact" data-id="{{item.id}}">删除</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="alert-card">
+    <text class="section-title">一键报警</text>
+    <text class="alert-copy">点击后会把当前位置、当前路线和标距柱信息同步发送给紧急联系人。</text>
+    <view class="sos-btn" bindtap="sendSOS">{{isSending ? '发送中...' : '立即报警'}}</view>
+    <text class="alert-note">请在紧急情况下使用，避免误触。</text>
+  </view>
+
+  <view class="record-card">
+    <view class="section-head no-border">
+      <view>
+        <text class="section-title">报警记录</text>
+        <text class="section-copy">最近发送的一键报警会记录在这里。</text>
+      </view>
+    </view>
+
+    <view wx:if="{{sosRecords.length === 0}}" class="empty-card">
+      <text class="empty-title">暂无报警记录</text>
+      <text class="empty-copy">发起一次一键报警后，这里会显示发送时间和位置。</text>
+    </view>
+
+    <block wx:for="{{sosRecords}}" wx:key="id">
+      <view class="record-item">
+        <view class="record-top">
+          <text class="record-time">{{item.time}}</text>
+          <text class="record-status">{{item.status === 'sent' ? '已发送' : '发送失败'}}</text>
+        </view>
+        <text class="record-copy">{{item.trackName}} · {{item.location}}</text>
+      </view>
+    </block>
+  </view>
+</view>

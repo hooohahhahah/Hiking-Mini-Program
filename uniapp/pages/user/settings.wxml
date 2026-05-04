@@ -1,0 +1,25 @@
+<view class="list-page">
+  <view class="hero-card">
+    <text class="hero-title">{{title}}</text>
+    <text class="hero-subtitle">统一管理通知、定位、离线地图和隐私相关开关。</text>
+  </view>
+
+  <view class="account-card" bindtap="goAccountSwitch">
+    <view>
+      <text class="card-title">账号切换</text>
+      <text class="card-subtitle">当前账号：{{currentUser}}</text>
+    </view>
+    <text class="menu-arrow">></text>
+  </view>
+
+  <view class="content-card" wx:for="{{items}}" wx:key="id">
+    <view class="card-head">
+      <view>
+        <text class="card-title">{{item.label}}</text>
+        <text class="card-subtitle">{{item.desc}}</text>
+      </view>
+      <switch checked="{{item.enabled}}" color="#0f7a5c" bindchange="toggleSetting" data-id="{{item.id}}" />
+    </view>
+  </view>
+</view>
+

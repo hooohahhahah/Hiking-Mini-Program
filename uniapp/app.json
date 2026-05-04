@@ -1,0 +1,69 @@
+{
+  "pages": [
+    "pages/hiking/index",
+    "pages/hiking/activity-detail",
+    "pages/hiking/route-list",
+    "pages/hiking/route-detail",
+    "pages/hiking/photo-overview",
+    "pages/map/amap-webview",
+    "pages/track/index",
+    "pages/track/trail-list",
+    "pages/sos/index",
+    "pages/sos/contact-edit",
+    "pages/equipment/index",
+    "pages/equipment/add",
+    "pages/user/index",
+    "pages/user/publish",
+    "pages/user/my-routes",
+    "pages/user/profile",
+    "pages/user/orders",
+    "pages/user/registrations",
+    "pages/user/favorites",
+    "pages/user/settings",
+    "pages/user/account-switch",
+    "pages/user/preferences",
+    "pages/user/feedback",
+    "pages/user/about"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "行云赋",
+    "navigationBarTextStyle": "white"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录徒步轨迹、导航与紧急求助定位"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "startLocationUpdate",
+    "onLocationChange"
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4CAF50",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/hiking/index",
+        "text": "探索"
+      },
+      {
+        "pagePath": "pages/track/index",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/equipment/index",
+        "text": "装备"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

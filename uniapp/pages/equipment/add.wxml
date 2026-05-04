@@ -1,0 +1,91 @@
+<view class="add-equipment-container">
+  <view class="header">
+    <text class="cancel-btn" bindtap="cancel">取消</text>
+    <text class="page-title">{{mode === 'edit' ? '编辑装备' : '添加装备'}}</text>
+    <text class="save-btn" bindtap="save">保存</text>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">基本信息</text>
+
+    <view class="form-item">
+      <text class="form-label">装备名称</text>
+      <input class="form-input" placeholder="请输入装备名称" value="{{name}}" bindinput="onNameChange"></input>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">所属类别</text>
+      <picker mode="selector" range="{{categories}}" value="{{selectedCategoryIndex}}" bindchange="onCategoryPickerChange">
+        <view class="form-select">
+          <text>{{selectedCategory || '请选择类别'}}</text>
+          <text class="select-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">品牌</text>
+      <input class="form-input" placeholder="请输入品牌，如 迪卡侬" value="{{brand}}" bindinput="onBrandChange"></input>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">载重类型</text>
+      <picker mode="selector" range="{{loadTypes}}" value="{{selectedLoadTypeIndex}}" bindchange="onLoadTypePickerChange">
+        <view class="form-select">
+          <text>{{loadType}}</text>
+          <text class="select-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item switch-item">
+      <text class="form-label">默认加入打包</text>
+      <switch checked="{{packed}}" color="#0f7a5c" bindchange="togglePacked" />
+    </view>
+  </view>
+
+  <view class="form-section">
+    <text class="section-title">重量与备注</text>
+
+    <view class="form-item">
+      <text class="form-label">单件重量</text>
+      <view class="weight-input">
+        <input class="form-input weight-number" type="digit" placeholder="请输入重量" value="{{weight}}" bindinput="onWeightChange"></input>
+        <view class="weight-unit">
+          <text class="unit-item {{weightUnit === 'g' ? 'active' : ''}}" bindtap="setWeightUnit" data-unit="g">g</text>
+          <text class="unit-item {{weightUnit === 'kg' ? 'active' : ''}}" bindtap="setWeightUnit" data-unit="kg">kg</text>
+          <text class="unit-item {{weightUnit === '斤' ? 'active' : ''}}" bindtap="setWeightUnit" data-unit="斤">斤</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">数量</text>
+      <view class="quantity-input">
+        <button class="quantity-btn" bindtap="decreaseQuantity">-</button>
+        <text class="quantity-value">{{quantity}}</text>
+        <button class="quantity-btn" bindtap="increaseQuantity">+</button>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">单价(元)</text>
+      <input class="form-input" type="digit" placeholder="没有可填 0" value="{{value}}" bindinput="onValueChange"></input>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">补充备注</text>
+      <textarea class="form-textarea" placeholder="例如：雨天必带、长线专用、备件" value="{{note}}" bindinput="onNoteChange"></textarea>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">购买/登记日期</text>
+      <picker mode="date" value="{{selectedDate}}" start="2020-01-01" end="2035-12-31" bindchange="onDateChange">
+        <view class="date-picker">
+          <text>{{selectedDate || '请选择日期'}}</text>
+          <text class="select-arrow">></text>
+        </view>
+      </picker>
+    </view>
+  </view>
+</view>

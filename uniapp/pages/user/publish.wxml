@@ -1,0 +1,108 @@
+<view class="publish-page">
+  <view class="tab-strip">
+    <block wx:for="{{tabs}}" wx:key="key">
+      <view class="tab-chip {{activeTab === item.key ? 'active' : ''}}" data-tab="{{item.key}}" bindtap="switchTab">
+        {{item.label}}
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{activeTab === 'route'}}" class="form-card">
+    <view class="source-strip">
+      <view class="source-chip {{routeSourceMode === 'manual' ? 'active' : ''}}" data-mode="manual" bindtap="switchRouteSource">手动填写</view>
+      <view class="source-chip {{routeSourceMode === 'trail' ? 'active' : ''}}" data-mode="trail" bindtap="switchRouteSource">我的记录轨迹</view>
+    </view>
+
+    <view wx:if="{{routeSourceMode === 'trail'}}" class="trail-card">
+      <view class="trail-header">
+        <text class="trail-title">选择记录轨迹</text>
+        <text class="trail-count">{{localTrails.length}} 条</text>
+      </view>
+      <view wx:if="{{localTrails.length}}">
+        <block wx:for="{{localTrails}}" wx:key="id">
+          <view class="trail-row {{selectedTrailId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="pickTrail">
+            <text class="trail-name">{{item.name}}</text>
+            <text class="trail-meta">{{item.distance}} km · {{item.duration}}</text>
+          </view>
+        </block>
+      </view>
+      <view wx:else class="trail-empty">暂无记录轨迹，请先到记录页开始徒步</view>
+    </view>
+
+    <view class="row"><text class="label">路线名称</text><input data-key="name" value="{{routeForm.name}}" bindinput="onRouteInput" /></view>
+    <view class="row two">
+      <view><text class="label">城市</text><input data-key="city" value="{{routeForm.city}}" bindinput="onRouteInput" /></view>
+      <view><text class="label">区域</text><input data-key="region" value="{{routeForm.region}}" bindinput="onRouteInput" /></view>
+    </view>
+    <view class="row"><text class="label">难度(新手/中等/困难/挑战)</text><input data-key="difficulty" value="{{routeForm.difficulty}}" bindinput="onRouteInput" /></view>
+    <view class="row two">
+      <view><text class="label">里程(km)</text><input type="digit" data-key="distanceKm" value="{{routeForm.distanceKm}}" bindinput="onRouteInput" /></view>
+      <view><text class="label">爬升(m)</text><input type="number" data-key="ascentM" value="{{routeForm.ascentM}}" bindinput="onRouteInput" /></view>
+    </view>
+    <view class="row two">
+      <view><text class="label">时长(h)</text><input type="digit" data-key="durationHours" value="{{routeForm.durationHours}}" bindinput="onRouteInput" /></view>
+      <view><text class="label">最高海拔(m)</text><input type="number" data-key="maxAltitudeM" value="{{routeForm.maxAltitudeM}}" bindinput="onRouteInput" /></view>
+    </view>
+    <view class="row"><text class="label">标签(逗号分隔)</text><input data-key="tags" value="{{routeForm.tags}}" bindinput="onRouteInput" /></view>
+    <view class="row"><text class="label">路线简介</text><textarea data-key="description" value="{{routeForm.description}}" bindinput="onRouteInput" /></view>
+    <view class="row">
+      <text class="label">轨迹文件(GPX/KML)</text>
+      <view class="track-toolbar">
+        <button class="mini-btn" bindtap="chooseRouteTrackFile">选择轨迹</button>
+        <text class="track-file-name">{{routeForm.trackFileName || '未选择文件'}}</text>
+      </view>
+    </view>
+    <view class="row">
+      <text class="label">路线照片（最多9张）</text>
+      <view class="image-toolbar">
+        <text class="image-count">{{routeForm.imageList.length}} / 9</text>
+        <button class="mini-btn upload-btn" bindtap="chooseRouteImages">上传图片</button>
+      </view>
+      <view class="image-grid" wx:if="{{routeForm.imageList.length}}">
+        <block wx:for="{{routeForm.imageList}}" wx:key="*this">
+          <view class="image-item">
+            <image class="upload-image" src="{{item}}" mode="aspectFill"></image>
+            <view class="remove-image" data-index="{{index}}" bindtap="removeRouteImage">×</view>
+          </view>
+        </block>
+      </view>
+    </view>
+    <button class="submit-btn" bindtap="submitRoute">提交路线</button>
+  </view>
+
+  <view wx:if="{{activeTab === 'activity'}}" class="form-card">
+    <view class="row"><text class="label">活动标题</text><input data-key="title" value="{{activityForm.title}}" bindinput="onActivityInput" /></view>
+    <view class="row"><text class="label">关联路线ID</text><input type="number" data-key="routeId" value="{{activityForm.routeId}}" bindinput="onActivityInput" /></view>
+    <view class="row two">
+      <view><text class="label">城市</text><input data-key="city" value="{{activityForm.city}}" bindinput="onActivityInput" /></view>
+      <view><text class="label">日期(YYYY-MM-DD)</text><input data-key="date" value="{{activityForm.date}}" bindinput="onActivityInput" /></view>
+    </view>
+    <view class="row two">
+      <view><text class="label">名额</text><input type="number" data-key="seats" value="{{activityForm.seats}}" bindinput="onActivityInput" /></view>
+      <view><text class="label">费用</text><input type="number" data-key="fee" value="{{activityForm.fee}}" bindinput="onActivityInput" /></view>
+    </view>
+    <button class="submit-btn" bindtap="submitActivity">提交活动</button>
+  </view>
+
+  <view class="list-card">
+    <text class="title">我的发布路线</text>
+    <block wx:for="{{myRoutes}}" wx:key="id">
+      <view class="item">
+        <text class="item-title">{{item.name}}</text>
+        <text class="item-meta">{{item.city}} {{item.region}} · {{item.status}} · {{item.reviewStatus || '待审核'}}</text>
+      </view>
+    </block>
+    <view wx:if="{{!myRoutes.length}}" class="empty">暂无路线发布记录</view>
+  </view>
+
+  <view class="list-card">
+    <text class="title">我的发布活动</text>
+    <block wx:for="{{myActivities}}" wx:key="id">
+      <view class="item">
+        <text class="item-title">{{item.title}}</text>
+        <text class="item-meta">{{item.city}} · {{item.date}} · {{item.status}} · {{item.reviewStatus || '待审核'}}</text>
+      </view>
+    </block>
+    <view wx:if="{{!myActivities.length}}" class="empty">暂无活动发布记录</view>
+  </view>
+</view>
